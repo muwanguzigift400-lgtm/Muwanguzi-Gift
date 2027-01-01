@@ -30,6 +30,9 @@ header{background:#020617;color:#fff;padding:12px 4%;display:flex;justify-conten
 .liveScore b{font-size:24px;color:#facc15}
 .search{width:94%;max-width:1100px;margin:16px auto 0}
 .search input{width:100%;padding:14px;border:none;border-radius:10px;font-size:16px}
+.tabs{width:94%;max-width:1100px;margin:14px auto 0;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.tabs button{flex-shrink:0;border:none;background:#1e293b;color:#fff;padding:11px 16px;border-radius:20px;font-weight:bold;font-size:14px}
+.tabs button.active{background:#22c55e;color:#fff}
 .container{width:94%;max-width:1100px;margin:16px auto;display:grid;grid-template-columns:1fr 320px;gap:18px}
 .card{background:#fff;padding:16px;border-radius:14px;margin-bottom:12px}
 .league{color:#16a34a;font-size:13px;margin-bottom:6px}
@@ -89,7 +92,20 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 <div class="liveGrid" id="liveMatches"></div>
 
 <div class="search"><input id="search" placeholder="🔍 Search team... e.g. Arsenal, Vipers"></div>
-<h2 class="sectionTitle">Upcoming Matches</h2>
+
+<div class="tabs" id="leagueTabs">
+<button class="active" onclick="filterLeague('All',this)">🌍 All</button>
+<button onclick="filterLeague('Uganda',this)">🇺🇬 Uganda</button>
+<button onclick="filterLeague('Kenya',this)">🇰🇪 Kenya</button>
+<button onclick="filterLeague('Tanzania',this)">🇹🇿 Tanzania</button>
+<button onclick="filterLeague('England',this)">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</button>
+<button onclick="filterLeague('Spain',this)">🇪🇸 Spain</button>
+<button onclick="filterLeague('Italy',this)">🇮🇹 Italy</button>
+<button onclick="filterLeague('Germany',this)">🇩🇪 Germany</button>
+<button onclick="filterLeague('France',this)">🇫🇷 France</button>
+</div>
+
+<h2 class="sectionTitle" id="matchesTitle">Upcoming Matches</h2>
 
 <div class="container">
 <main id="matches"></main>
@@ -170,7 +186,7 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 
 <script>
 let balance=Number(localStorage.getItem("crisonBalance"))||10000;
-let bets=[],authMode="login",currentUser=null,selectedNetwork="MTN",withdrawNetwork="MTN";
+let bets=[],authMode="login",currentUser=null,selectedNetwork="MTN",withdrawNetwork="MTN",currentLeague="All";
 let myBets=JSON.parse(localStorage.getItem("crisonMyBets")||"[]");
 
 const live=[
@@ -303,12 +319,24 @@ function loadMatches(list){
   <p class="marketTitle">Both Teams To Score</p><div class="odds">${btn(i+"-btts","Yes","BTTS Yes - "+home+" vs "+away,1.75)}${btn(i+"-btts","No","BTTS No - "+home+" vs "+away,1.95)}</div>
   <p class="marketTitle">Double Chance</p><div class="odds">${btn(i+"-dc","1X","1X - "+home+" or Draw",1.30)}${btn(i+"-dc","12","12 - "+home+" or "+away,1.28)}${btn(i+"-dc","X2","X2 - Draw or "+away,1.35)}</div>
   </div>`;
- }).join(""):"<div class='card'>No team found</div>";
+ }).join(""):"<div class='card'>No matches found</div>";
 }
-document.getElementById("search").addEventListener("input",function(){
- let q=this.value.toLowerCase();
- loadMatches(matches.filter(m=>(m[0]+" "+m[1]+" "+m[2]).toLowerCase().includes(q)));
-});
+function applyFilter(){
+ let q=document.getElementById("search").value.toLowerCase();
+ loadMatches(matches.filter(m=>{
+  let leagueOk=currentLeague==="All"||m[0].includes(currentLeague);
+  let searchOk=(m[0]+" "+m[1]+" "+m[2]).toLowerCase().includes(q);
+  return leagueOk&&searchOk;
+ }));
+}
+function filterLeague(name,el){
+ currentLeague=name;
+ document.querySelectorAll("#leagueTabs button").forEach(b=>b.classList.remove("active"));
+ el.classList.add("active");
+ document.getElementById("matchesTitle").innerText=name==="All"?"Upcoming Matches":name+" Matches";
+ applyFilter();
+}
+document.getElementById("search").addEventListener("input",applyFilter);
 
 function openAuth(mode){
  authMode=mode;document.getElementById("authModal").style.display="block";
