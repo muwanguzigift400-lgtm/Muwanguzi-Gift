@@ -1,335 +1,279 @@
- 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BetZone Sports Demo</title>
-
+<title>CrisonBet.ug Demo</title>
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  background: #f1f5f9;
-  color: #172033;
-}
-
-header {
-  background: #111827;
-  color: white;
-  padding: 16px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: #22c55e;
-}
-
-.balance {
-  background: #166534;
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-nav {
-  background: #1f2937;
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  padding: 14px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.container {
-  width: 94%;
-  max-width: 1100px;
-  margin: 22px auto;
-}
-
-.hero {
-  background: linear-gradient(120deg, #1d4ed8, #2563eb);
-  color: white;
-  padding: 30px 22px;
-  border-radius: 14px;
-  margin-bottom: 22px;
-}
-
-.hero h1 {
-  font-size: 27px;
-  margin-bottom: 10px;
-}
-
-.hero p {
-  line-height: 1.5;
-}
-
-.section-title {
-  margin: 20px 0 14px;
-  font-size: 20px;
-}
-
-.match-card {
-  background: white;
-  padding: 19px;
-  border-radius: 12px;
-  margin-bottom: 14px;
-  box-shadow: 0 3px 12px #0000000d;
-}
-
-.league {
-  color: #64748b;
-  font-size: 12px;
-  margin-bottom: 14px;
-}
-
-.teams {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  font-weight: bold;
-}
-
-.vs {
-  color: #64748b;
-  font-size: 13px;
-}
-
-.predictions {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-  margin-top: 18px;
-}
-
-.prediction {
-  background: #e2e8f0;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 13px 5px;
-  font-weight: bold;
-  font-size: 13px;
-  text-align: center;
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: 18px;
-  align-items: start;
-}
-
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 3px 12px #0000000d;
-}
-
-.history {
-  margin-top: 18px;
-}
-
-.history p {
-  padding: 10px 0;
-  border-bottom: 1px solid #eee;
-  font-size: 13px;
-}
-
-.notice {
-  background: #eff6ff;
-  color: #1e40af;
-  padding: 12px;
-  border-radius: 8px;
-  margin-top: 20px;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-footer {
-  background: #111827;
-  color: #cbd5e1;
-  text-align: center;
-  padding: 23px;
-  margin-top: 30px;
-  font-size: 13px;
-}
-
-@media(max-width: 750px) {
-  header {
-    padding: 15px;
-  }
-
-  .layout {
-    grid-template-columns: 1fr;
-  }
-
-  .hero h1 {
-    font-size: 22px;
-  }
-
-  nav {
-    justify-content: space-around;
-    gap: 12px;
-  }
-
-  .teams {
-    font-size: 14px;
-  }
-
-  .match-card {
-    padding: 15px;
-  }
-
-  .card {
-    padding: 16px;
-  }
-}
-
-@media(max-width: 360px) {
-  .predictions {
-    gap: 5px;
-  }
-
-  .prediction {
-    font-size: 11px;
-    padding: 11px 3px;
-  }
-}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0f172a;color:#111}
+header{background:#020617;color:#fff;padding:12px 4%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;gap:8px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:bold;color:#22c55e}.logo span{color:#fff}
+.topbtns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.balance{background:#16a34a;color:#fff;padding:9px 11px;border-radius:20px;font-weight:bold;font-size:13px}
+.loginBtn,.myBetsBtn{background:#fff;border:none;padding:9px 11px;border-radius:20px;font-weight:bold;font-size:13px}
+.signupBtn{background:#facc15;border:none;padding:9px 11px;border-radius:20px;font-weight:bold;font-size:13px}
+.depositBtn{background:#22c55e;color:#fff;border:none;padding:9px 11px;border-radius:20px;font-weight:bold;font-size:13px}
+.hero{background:linear-gradient(135deg,#16a34a,#2563eb);color:#fff;padding:24px 5%}
+.hero h1{font-size:28px;margin-bottom:8px}
+.search{width:94%;max-width:1100px;margin:16px auto 0}
+.search input{width:100%;padding:14px;border:none;border-radius:10px;font-size:16px}
+.container{width:94%;max-width:1100px;margin:16px auto;display:grid;grid-template-columns:1fr 320px;gap:18px}
+.card{background:#fff;padding:16px;border-radius:14px;margin-bottom:12px}
+.league{color:#16a34a;font-size:13px;margin-bottom:6px}
+.teams strong{font-size:16px}.time{color:#666;font-size:13px;margin:4px 0}
+.marketTitle{font-size:13px;color:#475569;font-weight:bold;margin:12px 0 6px}
+.odds{display:flex;gap:7px;flex-wrap:wrap}
+.odds button{flex:1;min-width:82px;border:none;background:#e2e8f0;padding:11px 8px;border-radius:9px;font-weight:bold}
+.slip{position:sticky;top:90px}
+.slip-item{background:#f1f5f9;padding:11px;border-radius:9px;margin:9px 0;display:flex;justify-content:space-between}
+input.stake{width:100%;padding:13px;margin:12px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
+.place{width:100%;padding:14px;background:#16a34a;color:#fff;border:none;border-radius:9px;font-weight:bold}
+.clear{width:100%;padding:11px;margin-top:8px;background:#dc2626;color:#fff;border:none;border-radius:9px}
+#msg{margin-top:12px;font-weight:bold;color:#16a34a}
+footer{color:#cbd5e1;text-align:center;padding:25px}
+.modal{display:none;position:fixed;inset:0;background:#000000aa;z-index:20;padding:20px;overflow:auto}
+.modalBox{background:#fff;max-width:430px;margin:40px auto;padding:24px;border-radius:16px}
+.modalBox p{color:#555;font-size:14px;margin:8px 0 14px}
+.modalBox input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
+.modalBox button{width:100%;padding:13px;border:none;border-radius:9px;font-weight:bold;margin-top:8px}
+.green{background:#16a34a;color:#fff}.grey{background:#e5e7eb}.red{background:#dc2626;color:#fff}
+.network{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.network button{padding:16px;border-radius:12px;border:2px solid #ddd;font-weight:bold;font-size:16px}
+.mtn{background:#ffcc00}.airtel{background:#e40000;color:#fff}
+.network button.selected{outline:4px solid #16a34a}
+.amounts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.amounts button{flex:1;padding:11px;border:none;background:#e2e8f0;border-radius:9px;font-weight:bold}
+#authMsg{color:#dc2626;font-weight:bold}#depositMsg{color:#16a34a;font-weight:bold}
+.betHistory{background:#f1f5f9;padding:13px;border-radius:11px;margin:10px 0}
+.betHistory p{color:#111;margin:4px 0}
+.settleBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:800px){.container{grid-template-columns:1fr}.slip{position:static}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="logo">⚽ BetZone DEMO</div>
-  <div class="balance">
-    Virtual Points: <strong id="balance">10000</strong>
-  </div>
+<div class="logo">Crison<span>Bet.ug</span></div>
+<div class="topbtns">
+<div class="balance"><span id="balance">10000</span> credits</div>
+<button class="depositBtn" onclick="openDeposit()">+ Deposit</button>
+<button class="myBetsBtn" onclick="openMyBets()">My Bets</button>
+<span id="userArea">
+<button class="loginBtn" onclick="openAuth('login')">Login</button>
+<button class="signupBtn" onclick="openAuth('signup')">Sign Up</button>
+</span>
+</div>
 </header>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#football">Football</a>
-  <a href="#history">History</a>
-</nav>
-
-<div class="container">
-
-<section class="hero" id="home">
-  <h1>Welcome to BetZone!</h1>
-  <p>Enjoy football prediction practice using virtual points.</p>
+<section class="hero">
+<h1>Welcome to CrisonBet.ug</h1>
+<p id="welcomeText">Demo sports predictions with virtual credits only. No real money.</p>
 </section>
 
-<div class="layout">
+<div class="search"><input id="search" placeholder="🔍 Search team... e.g. Arsenal, Vipers"></div>
 
-<main id="football">
-
-<h2 class="section-title">⚽ Football Matches</h2>
-
-<div class="match-card">
-  <div class="league">ENGLISH FOOTBALL</div>
-  <div class="teams">
-    <span>Manchester City</span>
-    <span class="vs">VS</span>
-    <span>Arsenal</span>
-  </div>
-  <div class="predictions">
-    <div class="prediction">Home win</div>
-    <div class="prediction">Draw</div>
-    <div class="prediction">Away win</div>
-  </div>
-</div>
-
-<div class="match-card">
-  <div class="league">ENGLISH FOOTBALL</div>
-  <div class="teams">
-    <span>Liverpool</span>
-    <span class="vs">VS</span>
-    <span>Chelsea</span>
-  </div>
-  <div class="predictions">
-    <div class="prediction">Home win</div>
-    <div class="prediction">Draw</div>
-    <div class="prediction">Away win</div>
-  </div>
-</div>
-
-<div class="match-card">
-  <div class="league">SPANISH FOOTBALL</div>
-  <div class="teams">
-    <span>Barcelona</span>
-    <span class="vs">VS</span>
-    <span>Real Madrid</span>
-  </div>
-  <div class="predictions">
-    <div class="prediction">Home win</div>
-    <div class="prediction">Draw</div>
-    <div class="prediction">Away win</div>
-  </div>
-</div>
-
-</main>
-
-<aside>
-
-<div class="card">
-  <h2>📊 Your Demo Account</h2>
-  <p style="margin-top:15px">
-    Available virtual points:
-  </p>
-  <h2 style="color:#16a34a;margin-top:10px"
-      id="accountBalance">10000</h2>
-
-  <div class="notice">
-    This is a practice account. Points have no cash value.
-  </div>
-</div>
-
-<div class="card history" id="history">
-  <h3>📋 Activity History</h3>
-  <div id="historyList">
-    <p style="margin-top:12px">
-      No activity recorded yet.
-    </p>
-  </div>
-</div>
-
+<div class="container">
+<main id="matches"></main>
+<aside class="card slip">
+<h2>Bet Slip</h2>
+<div id="slip"><p>No selections yet. Tap an odd.</p></div>
+<input class="stake" id="stake" type="number" placeholder="Enter demo stake e.g. 500">
+<p>Total odds: <b id="totalOdds">0.00</b></p>
+<p>Possible return: <b id="possible">0</b></p><br>
+<button class="place" onclick="placeBet()">Place Demo Bet</button>
+<button class="clear" onclick="clearSlip()">Clear Slip</button>
+<p id="msg"></p>
 </aside>
 </div>
-</div>
 
-<footer>
-  BetZone DEMO © 2027<br><br>
-  Educational sports prediction practice using virtual points only.
-</footer>
+<footer>CrisonBet.ug Demo - Virtual credits only - Play responsibly</footer>
+
+<div class="modal" id="authModal"><div class="modalBox">
+<h2 id="authTitle">Login</h2>
+<p>Demo only. Do not use your real password.</p>
+<input id="authName" placeholder="Your name (for Sign Up)">
+<input id="authPhone" placeholder="Phone number e.g. 07XXXXXXXX">
+<input id="authPass" type="password" placeholder="Password">
+<button class="green" onclick="submitAuth()" id="authBtn">Login</button>
+<button class="grey" onclick="closeModal('authModal')">Cancel</button>
+<p id="authMsg"></p>
+</div></div>
+
+<div class="modal" id="depositModal"><div class="modalBox">
+<h2>Demo Deposit</h2>
+<p>Virtual credits only. No real money is taken. Never enter a real MoMo PIN here.</p>
+<p><b>Choose network:</b></p>
+<div class="network">
+<button class="mtn selected" id="mtnBtn" onclick="selectNetwork('MTN')">MTN</button>
+<button class="airtel" id="airtelBtn" onclick="selectNetwork('Airtel')">Airtel</button>
+</div>
+<p><b>Choose amount:</b></p>
+<div class="amounts">
+<button onclick="setAmount(1000)">1,000</button>
+<button onclick="setAmount(5000)">5,000</button>
+<button onclick="setAmount(10000)">10,000</button>
+<button onclick="setAmount(50000)">50,000</button>
+</div>
+<input id="depositAmount" type="number" placeholder="Or type amount e.g. 2000">
+<button class="green" onclick="confirmDeposit()">Confirm Demo Deposit</button>
+<button class="grey" onclick="closeModal('depositModal')">Cancel</button>
+<p id="depositMsg"></p>
+</div></div>
+
+<div class="modal" id="myBetsModal"><div class="modalBox">
+<h2>My Bets</h2>
+<p>Demo Results: use Mark Won / Mark Lost to test settlement.</p>
+<div id="myBetsList"></div>
+<button class="grey" onclick="closeModal('myBetsModal')">Close</button>
+</div></div>
 
 <script>
-let balance = 10000;
+let balance=Number(localStorage.getItem("crisonBalance"))||10000;
+let bets=[],authMode="login",currentUser=null,selectedNetwork="MTN";
+let myBets=JSON.parse(localStorage.getItem("crisonMyBets")||"[]");
 
-document.getElementById("balance").textContent = balance;
-document.getElementById("accountBalance").textContent = balance;
+const matches=[
+["🇺🇬 Uganda","Vipers SC","KCCA FC",2.10,3.00,2.40],
+["🇺🇬 Uganda","SC Villa","Express FC",1.95,3.10,2.70],
+["🇺🇬 Uganda","BUL FC","URA FC",2.20,2.90,2.30],
+["🇰🇪 Kenya","Gor Mahia","AFC Leopards",1.85,3.20,2.90],
+["🇹🇿 Tanzania","Simba SC","Young Africans",2.30,3.00,2.10],
+["🏴󠁧󠁢󠁥󠁮󠁧󠁿 England","Manchester City","Arsenal",1.80,3.40,2.20],
+["🏴󠁧󠁢󠁥󠁮󠁧󠁿 England","Liverpool","Chelsea",1.70,3.60,2.50],
+["🏴󠁧󠁢󠁥󠁮󠁧󠁿 England","Manchester United","Newcastle",2.30,3.30,2.10],
+["🇪🇸 Spain","Barcelona","Real Madrid",2.00,3.30,2.10],
+["🇮🇹 Italy","Inter Milan","Juventus",2.05,3.10,2.45],
+["🇩🇪 Germany","Bayern Munich","Dortmund",1.65,3.90,3.20],
+["🇫🇷 France","PSG","Marseille",1.55,4.00,3.80]
+];
 
+function saveBalance(){
+ localStorage.setItem("crisonBalance",balance);
+ document.getElementById("balance").innerText=balance.toLocaleString();
+ if(currentUser)document.getElementById("welcomeText").innerText="Welcome back, "+currentUser+"! Balance: "+balance.toLocaleString()+" demo credits.";
+}
+function closeModal(id){document.getElementById(id).style.display="none";}
+
+function openDeposit(){
+ if(!currentUser){openAuth("login");return;}
+ document.getElementById("depositModal").style.display="block";
+ document.getElementById("depositMsg").innerText="";
+}
+function selectNetwork(n){
+ selectedNetwork=n;
+ document.getElementById("mtnBtn").classList.toggle("selected",n==="MTN");
+ document.getElementById("airtelBtn").classList.toggle("selected",n==="Airtel");
+}
+function setAmount(a){document.getElementById("depositAmount").value=a;}
+function confirmDeposit(){
+ let amount=Number(document.getElementById("depositAmount").value);
+ if(!amount||amount<=0){document.getElementById("depositMsg").innerText="Enter an amount first.";return;}
+ balance+=amount;saveBalance();
+ document.getElementById("depositMsg").innerText="✅ "+selectedNetwork+" demo deposit successful! New balance: "+balance.toLocaleString();
+ setTimeout(()=>closeModal("depositModal"),1500);
+}
+
+function openMyBets(){
+ if(!currentUser){openAuth("login");return;}
+ document.getElementById("myBetsModal").style.display="block";
+ renderMyBets();
+}
+function renderMyBets(){
+ document.getElementById("myBetsList").innerHTML=myBets.length?myBets.map((b,i)=>{
+  let status=b.status||"Pending";
+  let icon=status==="Won"?"✅ Won":status==="Lost"?"❌ Lost":"⏳ Pending";
+  let buttons=status==="Pending"?`<div class="settleBtns">
+   <button class="green" onclick="settleBet(${i},true)">Mark Won</button>
+   <button class="red" onclick="settleBet(${i},false)">Mark Lost</button></div>`:"";
+  return `<div class="betHistory"><p><b>${b.selections}</b></p>
+  <p>Stake: ${b.stake.toLocaleString()} credits</p>
+  <p>Total odds: ${b.odds}</p>
+  <p>Possible return: <b>${b.possible.toLocaleString()}</b></p>
+  <p>Status: <b>${icon}</b></p><p>${b.date}</p>${buttons}</div>`;
+ }).join(""):"<p>No bets yet. Place a demo bet first.</p>";
+}
+function settleBet(i,won){
+ if(myBets[i].status&&myBets[i].status!=="Pending")return;
+ myBets[i].status=won?"Won":"Lost";
+ if(won){balance+=myBets[i].possible;saveBalance();}
+ localStorage.setItem("crisonMyBets",JSON.stringify(myBets));
+ renderMyBets();
+ alert(won?"🎉 Bet Won! +"+myBets[i].possible.toLocaleString()+" credits added. New balance: "+balance.toLocaleString():"Bet Lost. No credits added.");
+}
+
+function btn(id,label,name,odd){return `<button onclick="addBet('${id}','${name}',${odd})">${label}<br>${odd.toFixed(2)}</button>`;}
+function loadMatches(list){
+ document.getElementById("matches").innerHTML=list.length?list.map(m=>{
+  let i=matches.indexOf(m),home=m[1],away=m[2];
+  return `<div class="card"><p class="league"><b>${m[0]}</b></p>
+  <div class="teams"><strong>${home}</strong><p class="time">vs</p><strong>${away}</strong></div>
+  <p class="marketTitle">Match Result</p><div class="odds">${btn(i+"-1x2","1",home,m[3])}${btn(i+"-1x2","X","Draw - "+home+" vs "+away,m[4])}${btn(i+"-1x2","2",away,m[5])}</div>
+  <p class="marketTitle">Over / Under 2.5 Goals</p><div class="odds">${btn(i+"-ou","Over 2.5","Over 2.5 - "+home+" vs "+away,1.85)}${btn(i+"-ou","Under 2.5","Under 2.5 - "+home+" vs "+away,1.85)}</div>
+  <p class="marketTitle">Both Teams To Score</p><div class="odds">${btn(i+"-btts","Yes","BTTS Yes - "+home+" vs "+away,1.75)}${btn(i+"-btts","No","BTTS No - "+home+" vs "+away,1.95)}</div>
+  <p class="marketTitle">Double Chance</p><div class="odds">${btn(i+"-dc","1X","1X - "+home+" or Draw",1.30)}${btn(i+"-dc","12","12 - "+home+" or "+away,1.28)}${btn(i+"-dc","X2","X2 - Draw or "+away,1.35)}</div>
+  </div>`;
+ }).join(""):"<div class='card'>No team found</div>";
+}
+document.getElementById("search").addEventListener("input",function(){
+ let q=this.value.toLowerCase();
+ loadMatches(matches.filter(m=>(m[0]+" "+m[1]+" "+m[2]).toLowerCase().includes(q)));
+});
+
+function openAuth(mode){
+ authMode=mode;document.getElementById("authModal").style.display="block";
+ document.getElementById("authTitle").innerText=mode==="signup"?"Create Account":"Login";
+ document.getElementById("authBtn").innerText=mode==="signup"?"Sign Up":"Login";
+ document.getElementById("authName").style.display=mode==="signup"?"block":"none";
+}
+function submitAuth(){
+ let name=document.getElementById("authName").value.trim();
+ let phone=document.getElementById("authPhone").value.trim();
+ let pass=document.getElementById("authPass").value.trim();
+ let msg=document.getElementById("authMsg");
+ if(!phone||!pass){msg.innerText="Enter phone and password";return;}
+ if(authMode==="signup"){
+  if(!name){msg.innerText="Enter your name";return;}
+  localStorage.setItem("crisonUser",JSON.stringify({name,phone,pass}));loginUser(name);
+ }else{
+  let saved=JSON.parse(localStorage.getItem("crisonUser")||"null");
+  if(!saved){msg.innerText="No account found. Sign up first.";return;}
+  if(saved.phone!==phone||saved.pass!==pass){msg.innerText="Wrong phone or password";return;}
+  loginUser(saved.name);
+ }
+}
+function loginUser(name){
+ currentUser=name;closeModal("authModal");saveBalance();
+ document.getElementById("userArea").innerHTML=`<button class="loginBtn" onclick="location.reload()">👤 ${name} | Logout</button>`;
+}
+
+function addBet(id,name,odd){bets=bets.filter(b=>b.id!==id);bets.push({id,name,odd});showSlip();}
+function showSlip(){
+ document.getElementById("slip").innerHTML=bets.length?bets.map(b=>`<div class="slip-item"><span>${b.name}</span><b>${b.odd.toFixed(2)}</b></div>`).join(""):"<p>No selections yet. Tap an odd.</p>";
+ updateReturn();
+}
+function updateReturn(){
+ let total=bets.reduce((a,b)=>a*b.odd,1);
+ let stake=Number(document.getElementById("stake").value)||0;
+ document.getElementById("totalOdds").innerText=bets.length?total.toFixed(2):"0.00";
+ document.getElementById("possible").innerText=bets.length?Math.round(stake*total).toLocaleString():0;
+}
+document.getElementById("stake").addEventListener("input",updateReturn);
+function clearSlip(){bets=[];document.getElementById("msg").innerText="";showSlip();}
+function placeBet(){
+ let stake=Number(document.getElementById("stake").value),msg=document.getElementById("msg");
+ if(!currentUser){openAuth("login");msg.innerText="Login first.";return;}
+ if(!bets.length){msg.innerText="Select at least one market first.";return;}
+ if(!stake||stake<=0){msg.innerText="Enter a stake.";return;}
+ if(stake>balance){msg.innerText="Not enough credits. Tap + Deposit.";return;}
+ let total=bets.reduce((a,b)=>a*b.odd,1);
+ let possible=Math.round(stake*total);
+ balance-=stake;saveBalance();
+ myBets.unshift({selections:bets.map(b=>b.name+" @ "+b.odd.toFixed(2)).join(" + "),stake,odds:total.toFixed(2),possible,status:"Pending",date:new Date().toLocaleString()});
+ localStorage.setItem("crisonMyBets",JSON.stringify(myBets));
+ msg.innerText="✅ Demo bet placed! Possible return: "+possible.toLocaleString()+" credits. Check My Bets.";
+ bets=[];showSlip();
+}
+loadMatches(matches);saveBalance();
 </script>
-
 </body>
 </html>
