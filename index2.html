@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>25Bet Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f2f4f7;color:#222}
+header{background:#111827;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold}
+.balance{background:#16a34a;padding:10px 15px;border-radius:8px}
+.container{width:92%;max-width:1100px;margin:25px auto}
+.hero{background:#2563eb;color:white;padding:30px;border-radius:12px;margin-bottom:25px}
+.layout{display:grid;grid-template-columns:1fr 330px;gap:20px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:15px}
+.match{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.teams strong{display:block}
+.odds{display:flex;gap:8px}
+.odds button{border:none;background:#e5e7eb;padding:12px;border-radius:7px;font-weight:bold}
+input{width:100%;padding:12px;margin:12px 0;border:1px solid #ccc;border-radius:7px}
+.place-btn{width:100%;padding:13px;background:#16a34a;color:white;border:none;border-radius:8px;font-weight:bold}
+.clear-btn{width:100%;padding:10px;margin-top:8px;background:#dc2626;color:white;border:none;border-radius:8px}
+.slip-item{background:#f3f4f6;padding:12px;border-radius:8px;margin-bottom:10px}
+footer{text-align:center;padding:25px;color:#666}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.match{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚽ 25Bet DEMO</div>
+<div class="balance">Demo Credits: <span id="balance">10000</span></div>
+</header>
+<div class="container">
+<section class="hero"><h1>Welcome to 25Bet</h1><p>Sports prediction practice using virtual credits only. No real money.</p></section>
+<div class="layout">
+<main>
+<div class="card"><h2>⚽ Football</h2></div>
+<div class="card"><div class="match"><div class="teams"><strong>Manchester City</strong>vs<strong>Arsenal</strong></div><div class="odds"><button onclick="addBet('Manchester City',1.80)">1.80</button><button onclick="addBet('Draw',3.40)">3.40</button><button onclick="addBet('Arsenal',2.20)">2.20</button></div></div></div>
+<div class="card"><div class="match"><div class="teams"><strong>Liverpool</strong>vs<strong>Chelsea</strong></div><div class="odds"><button onclick="addBet('Liverpool',1.70)">1.70</button><button onclick="addBet('Draw',3.60)">3.60</button><button onclick="addBet('Chelsea',2.50)">2.50</button></div></div></div>
+<div class="card"><div class="match"><div class="teams"><strong>Barcelona</strong>vs<strong>Real Madrid</strong></div><div class="odds"><button onclick="addBet('Barcelona',2.00)">2.00</button><button onclick="addBet('Draw',3.30)">3.30</button><button onclick="addBet('Real Madrid',2.10)">2.10</button></div></div></div>
+</main>
+<aside class="card">
+<h2>Bet Slip</h2>
+<div id="slip"><p>No selections yet</p></div>
+<input id="stake" type="number" placeholder="Enter demo stake">
+<button class="place-btn" onclick="placeBet()">Place Demo Bet</button>
+<button class="clear-btn" onclick="clearSlip()">Clear</button>
+<p id="msg"></p>
+</aside>
+</div>
+</div>
+<footer>25Bet Demo - Virtual credits only</footer>
+<script>
+let bets=[],balance=10000;
+function addBet(name,odd){bets.push({name,odd});show()}
+function show(){let s=document.getElementById('slip');if(!bets.length){s.innerHTML='<p>No selections yet</p>';return}let total=bets.reduce((a,b)=>a*b.odd,1);s.innerHTML=bets.map(b=>`<div class="slip-item">${b.name} - ${b.odd}</div>`).join('')+`<p><b>Total odds: ${total.toFixed(2)}</b></p>`}
+function clearSlip(){bets=[];show();document.getElementById('msg').innerText=''}
+function placeBet(){let stake=Number(document.getElementById('stake').value);if(!bets.length||!stake||stake>balance){document.getElementById('msg').innerText='Select a team and enter a valid stake';return}balance-=stake;document.getElementById('balance').innerText=balance;let total=bets.reduce((a,b)=>a*b.odd,1);document.getElementById('msg').innerText='Demo bet placed! Possible return: '+(stake*total).toFixed(0);bets=[];show()}
+</script>
+</body>
+</html>
