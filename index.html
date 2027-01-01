@@ -14,6 +14,7 @@ header{background:#020617;color:#fff;padding:12px 4%;display:flex;justify-conten
 .loginBtn,.myBetsBtn{background:#fff;border:none;padding:9px 11px;border-radius:20px;font-weight:bold;font-size:13px}
 .signupBtn{background:#facc15;border:none;padding:9px 11px;border-radius:20px;font-weight:bold;font-size:13px}
 .depositBtn{background:#22c55e;color:#fff;border:none;padding:9px 11px;border-radius:20px;font-weight:bold;font-size:13px}
+.withdrawBtn{background:#f97316;color:#fff;border:none;padding:9px 11px;border-radius:20px;font-weight:bold;font-size:13px}
 .hero{background:linear-gradient(135deg,#16a34a,#2563eb);color:#fff;padding:24px 5%}
 .hero h1{font-size:28px;margin-bottom:8px}
 .search{width:94%;max-width:1100px;margin:16px auto 0}
@@ -37,14 +38,14 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 .modalBox p{color:#555;font-size:14px;margin:8px 0 14px}
 .modalBox input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
 .modalBox button{width:100%;padding:13px;border:none;border-radius:9px;font-weight:bold;margin-top:8px}
-.green{background:#16a34a;color:#fff}.grey{background:#e5e7eb}.red{background:#dc2626;color:#fff}
+.green{background:#16a34a;color:#fff}.grey{background:#e5e7eb}.red{background:#dc2626;color:#fff}.orange{background:#f97316;color:#fff}
 .network{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .network button{padding:16px;border-radius:12px;border:2px solid #ddd;font-weight:bold;font-size:16px}
 .mtn{background:#ffcc00}.airtel{background:#e40000;color:#fff}
 .network button.selected{outline:4px solid #16a34a}
 .amounts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .amounts button{flex:1;padding:11px;border:none;background:#e2e8f0;border-radius:9px;font-weight:bold}
-#authMsg{color:#dc2626;font-weight:bold}#depositMsg{color:#16a34a;font-weight:bold}
+#authMsg{color:#dc2626;font-weight:bold}#depositMsg,#withdrawMsg{color:#16a34a;font-weight:bold}
 .betHistory{background:#f1f5f9;padding:13px;border-radius:11px;margin:10px 0}
 .betHistory p{color:#111;margin:4px 0}
 .settleBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -57,6 +58,7 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 <div class="topbtns">
 <div class="balance"><span id="balance">10000</span> credits</div>
 <button class="depositBtn" onclick="openDeposit()">+ Deposit</button>
+<button class="withdrawBtn" onclick="openWithdraw()">Withdraw</button>
 <button class="myBetsBtn" onclick="openMyBets()">My Bets</button>
 <span id="userArea">
 <button class="loginBtn" onclick="openAuth('login')">Login</button>
@@ -120,6 +122,28 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 <p id="depositMsg"></p>
 </div></div>
 
+<div class="modal" id="withdrawModal"><div class="modalBox">
+<h2>Demo Withdraw</h2>
+<p>Virtual credits only. No real money is sent. Never enter a real MoMo PIN here.</p>
+<p>Available balance: <b id="withdrawBalance">0</b> credits</p>
+<p><b>Choose network:</b></p>
+<div class="network">
+<button class="mtn selected" id="wMtnBtn" onclick="selectWithdrawNetwork('MTN')">MTN</button>
+<button class="airtel" id="wAirtelBtn" onclick="selectWithdrawNetwork('Airtel')">Airtel</button>
+</div>
+<p><b>Choose amount:</b></p>
+<div class="amounts">
+<button onclick="setWithdrawAmount(1000)">1,000</button>
+<button onclick="setWithdrawAmount(5000)">5,000</button>
+<button onclick="setWithdrawAmount(10000)">10,000</button>
+<button onclick="setWithdrawAmount(50000)">50,000</button>
+</div>
+<input id="withdrawAmount" type="number" placeholder="Or type amount e.g. 2000">
+<button class="orange" onclick="confirmWithdraw()">Confirm Demo Withdraw</button>
+<button class="grey" onclick="closeModal('withdrawModal')">Cancel</button>
+<p id="withdrawMsg"></p>
+</div></div>
+
 <div class="modal" id="myBetsModal"><div class="modalBox">
 <h2>My Bets</h2>
 <p>Demo Results: use Mark Won / Mark Lost to test settlement.</p>
@@ -129,7 +153,7 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 
 <script>
 let balance=Number(localStorage.getItem("crisonBalance"))||10000;
-let bets=[],authMode="login",currentUser=null,selectedNetwork="MTN";
+let bets=[],authMode="login",currentUser=null,selectedNetwork="MTN",withdrawNetwork="MTN";
 let myBets=JSON.parse(localStorage.getItem("crisonMyBets")||"[]");
 
 const matches=[
@@ -171,6 +195,29 @@ function confirmDeposit(){
  balance+=amount;saveBalance();
  document.getElementById("depositMsg").innerText="✅ "+selectedNetwork+" demo deposit successful! New balance: "+balance.toLocaleString();
  setTimeout(()=>closeModal("depositModal"),1500);
+}
+
+function openWithdraw(){
+ if(!currentUser){openAuth("login");return;}
+ document.getElementById("withdrawModal").style.display="block";
+ document.getElementById("withdrawBalance").innerText=balance.toLocaleString();
+ document.getElementById("withdrawMsg").innerText="";
+}
+function selectWithdrawNetwork(n){
+ withdrawNetwork=n;
+ document.getElementById("wMtnBtn").classList.toggle("selected",n==="MTN");
+ document.getElementById("wAirtelBtn").classList.toggle("selected",n==="Airtel");
+}
+function setWithdrawAmount(a){document.getElementById("withdrawAmount").value=a;}
+function confirmWithdraw(){
+ let amount=Number(document.getElementById("withdrawAmount").value);
+ let msg=document.getElementById("withdrawMsg");
+ if(!amount||amount<=0){msg.innerText="Enter an amount first.";return;}
+ if(amount>balance){msg.innerText="❌ Not enough balance. You have "+balance.toLocaleString()+" credits.";return;}
+ balance-=amount;saveBalance();
+ document.getElementById("withdrawBalance").innerText=balance.toLocaleString();
+ msg.innerText="✅ "+withdrawNetwork+" demo withdraw successful! -"+amount.toLocaleString()+" credits. New balance: "+balance.toLocaleString();
+ setTimeout(()=>closeModal("withdrawModal"),1800);
 }
 
 function openMyBets(){
