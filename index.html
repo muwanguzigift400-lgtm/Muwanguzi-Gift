@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BetZone Sports Demo</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f1f5f9;
+  color: #172033;
+}
+
+header {
+  background: #111827;
+  color: white;
+  padding: 16px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #22c55e;
+}
+
+.balance {
+  background: #166534;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+nav {
+  background: #1f2937;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 14px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.container {
+  width: 94%;
+  max-width: 1100px;
+  margin: 22px auto;
+}
+
+.hero {
+  background: linear-gradient(120deg, #1d4ed8, #2563eb);
+  color: white;
+  padding: 30px 22px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  line-height: 1.5;
+}
+
+.section-title {
+  margin: 20px 0 14px;
+  font-size: 20px;
+}
+
+.match-card {
+  background: white;
+  padding: 19px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 12px #0000000d;
+}
+
+.league {
+  color: #64748b;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.teams {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+
+.vs {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.predictions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.prediction {
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 13px 5px;
+  font-weight: bold;
+  font-size: 13px;
+  text-align: center;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 18px;
+  align-items: start;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 12px #0000000d;
+}
+
+.history {
+  margin-top: 18px;
+}
+
+.history p {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.notice {
+  background: #eff6ff;
+  color: #1e40af;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+footer {
+  background: #111827;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 23px;
+  margin-top: 30px;
+  font-size: 13px;
+}
+
+@media(max-width: 750px) {
+  header {
+    padding: 15px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 22px;
+  }
+
+  nav {
+    justify-content: space-around;
+    gap: 12px;
+  }
+
+  .teams {
+    font-size: 14px;
+  }
+
+  .match-card {
+    padding: 15px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}
+
+@media(max-width: 360px) {
+  .predictions {
+    gap: 5px;
+  }
+
+  .prediction {
+    font-size: 11px;
+    padding: 11px 3px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚽ BetZone DEMO</div>
+  <div class="balance">
+    Virtual Points: <strong id="balance">10000</strong>
+  </div>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#football">Football</a>
+  <a href="#history">History</a>
+</nav>
+
+<div class="container">
+
+<section class="hero" id="home">
+  <h1>Welcome to BetZone!</h1>
+  <p>Enjoy football prediction practice using virtual points.</p>
+</section>
+
+<div class="layout">
+
+<main id="football">
+
+<h2 class="section-title">⚽ Football Matches</h2>
+
+<div class="match-card">
+  <div class="league">ENGLISH FOOTBALL</div>
+  <div class="teams">
+    <span>Manchester City</span>
+    <span class="vs">VS</span>
+    <span>Arsenal</span>
+  </div>
+  <div class="predictions">
+    <div class="prediction">Home win</div>
+    <div class="prediction">Draw</div>
+    <div class="prediction">Away win</div>
+  </div>
+</div>
+
+<div class="match-card">
+  <div class="league">ENGLISH FOOTBALL</div>
+  <div class="teams">
+    <span>Liverpool</span>
+    <span class="vs">VS</span>
+    <span>Chelsea</span>
+  </div>
+  <div class="predictions">
+    <div class="prediction">Home win</div>
+    <div class="prediction">Draw</div>
+    <div class="prediction">Away win</div>
+  </div>
+</div>
+
+<div class="match-card">
+  <div class="league">SPANISH FOOTBALL</div>
+  <div class="teams">
+    <span>Barcelona</span>
+    <span class="vs">VS</span>
+    <span>Real Madrid</span>
+  </div>
+  <div class="predictions">
+    <div class="prediction">Home win</div>
+    <div class="prediction">Draw</div>
+    <div class="prediction">Away win</div>
+  </div>
+</div>
+
+</main>
+
+<aside>
+
+<div class="card">
+  <h2>📊 Your Demo Account</h2>
+  <p style="margin-top:15px">
+    Available virtual points:
+  </p>
+  <h2 style="color:#16a34a;margin-top:10px"
+      id="accountBalance">10000</h2>
+
+  <div class="notice">
+    This is a practice account. Points have no cash value.
+  </div>
+</div>
+
+<div class="card history" id="history">
+  <h3>📋 Activity History</h3>
+  <div id="historyList">
+    <p style="margin-top:12px">
+      No activity recorded yet.
+    </p>
+  </div>
+</div>
+
+</aside>
+</div>
+</div>
+
+<footer>
+  BetZone DEMO © 2027<br><br>
+  Educational sports prediction practice using virtual points only.
+</footer>
+
+<script>
+let balance = 10000;
+
+document.getElementById("balance").textContent = balance;
+document.getElementById("accountBalance").textContent = balance;
+
+</script>
+
+</body>
+</html>
