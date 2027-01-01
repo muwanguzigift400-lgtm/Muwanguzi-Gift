@@ -50,7 +50,7 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 .modalBox p{color:#555;font-size:14px;margin:8px 0 14px}
 .modalBox input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
 .modalBox button{width:100%;padding:13px;border:none;border-radius:9px;font-weight:bold;margin-top:8px}
-.green{background:#16a34a;color:#fff}.grey{background:#e5e7eb}.red{background:#dc2626;color:#fff}.orange{background:#f97316;color:#fff}
+.green{background:#16a34a;color:#fff}.grey{background:#e5e7eb}.red{background:#dc2626;color:#fff}.orange{background:#f97316;color:#fff}.yellow{background:#facc15;color:#111}
 .network{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .network button{padding:16px;border-radius:12px;border:2px solid #ddd;font-weight:bold;font-size:16px}
 .mtn{background:#ffcc00}.airtel{background:#e40000;color:#fff}
@@ -163,7 +163,7 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 
 <div class="modal" id="myBetsModal"><div class="modalBox">
 <h2>My Bets</h2>
-<p>Demo Results: use Mark Won / Mark Lost to test settlement.</p>
+<p>Cash Out pays now. Mark Won / Lost is for demo results.</p>
 <div id="myBetsList"></div>
 <button class="grey" onclick="closeModal('myBetsModal')">Close</button>
 </div></div>
@@ -250,8 +250,11 @@ function openMyBets(){
 function renderMyBets(){
  document.getElementById("myBetsList").innerHTML=myBets.length?myBets.map((b,i)=>{
   let status=b.status||"Pending";
-  let icon=status==="Won"?"✅ Won":status==="Lost"?"❌ Lost":"⏳ Pending";
-  let buttons=status==="Pending"?`<div class="settleBtns">
+  let icon=status==="Won"?"✅ Won":status==="Lost"?"❌ Lost":status==="Cashed Out"?"💰 Cashed Out":"⏳ Pending";
+  let cashOut=Math.round(b.possible*0.6);
+  let buttons=status==="Pending"?`
+   <button class="yellow" onclick="cashOutBet(${i})">💰 Cash Out ${cashOut.toLocaleString()} credits</button>
+   <div class="settleBtns">
    <button class="green" onclick="settleBet(${i},true)">Mark Won</button>
    <button class="red" onclick="settleBet(${i},false)">Mark Lost</button></div>`:"";
   return `<div class="betHistory"><p><b>${b.selections}</b></p>
@@ -260,6 +263,16 @@ function renderMyBets(){
   <p>Possible return: <b>${b.possible.toLocaleString()}</b></p>
   <p>Status: <b>${icon}</b></p><p>${b.date}</p>${buttons}</div>`;
  }).join(""):"<p>No bets yet. Place a demo bet first.</p>";
+}
+function cashOutBet(i){
+ if(myBets[i].status&&myBets[i].status!=="Pending")return;
+ let amount=Math.round(myBets[i].possible*0.6);
+ if(!confirm("Cash out "+amount.toLocaleString()+" credits now?"))return;
+ myBets[i].status="Cashed Out";
+ balance+=amount;saveBalance();
+ localStorage.setItem("crisonMyBets",JSON.stringify(myBets));
+ renderMyBets();
+ alert("💰 Cashed Out! +"+amount.toLocaleString()+" credits. New balance: "+balance.toLocaleString());
 }
 function settleBet(i,won){
  if(myBets[i].status&&myBets[i].status!=="Pending")return;
@@ -351,7 +364,7 @@ function placeBet(){
  balance-=stake;saveBalance();
  myBets.unshift({selections:bets.map(b=>b.name+" @ "+b.odd.toFixed(2)).join(" + "),stake,odds:total.toFixed(2),possible,status:"Pending",date:new Date().toLocaleString()});
  localStorage.setItem("crisonMyBets",JSON.stringify(myBets));
- msg.innerText="✅ Demo bet placed! Possible return: "+possible.toLocaleString()+" credits. Check My Bets.";
+ msg.innerText="✅ Demo bet placed! Possible return: "+possible.toLocaleString()+" credits. Check My Bets for Cash Out.";
  bets=[];showSlip();
 }
 loadLive();loadMatches(matches);saveBalance();
