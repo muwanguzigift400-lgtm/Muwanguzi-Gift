@@ -34,6 +34,11 @@ header{background:#020617;color:#fff;padding:12px 4%;display:flex;justify-conten
 #startFlight{background:#22c55e;color:#fff}
 #cashOutFlight{background:#facc15;color:#111}
 .aviatorBtns button:disabled{opacity:.45}
+#aviatorHistory{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#aviatorHistory span{padding:7px 11px;border-radius:20px;font-weight:bold;font-size:13px;background:#334155}
+#aviatorHistory .low{background:#dc2626;color:#fff}
+#aviatorHistory .high{background:#16a34a;color:#fff}
+#aviatorHistory .mega{background:#facc15;color:#111}
 .liveGrid{width:94%;max-width:1100px;margin:12px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .liveCard{background:#1e293b;color:#fff;padding:16px;border-radius:14px;border:1px solid #334155}
 .liveCard .minute{color:#ef4444;font-weight:bold;font-size:13px}
@@ -110,6 +115,8 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 <button id="startFlight" onclick="startFlight()">▶ Start Flight</button>
 <button id="cashOutFlight" onclick="cashOutFlight()" disabled>💰 Cash Out</button>
 </div>
+<p style="margin-top:16px;font-size:13px;color:#cbd5e1">Last rounds:</p>
+<div id="aviatorHistory"></div>
 </section>
 
 <h2 class="sectionTitle"><span class="liveDot">●</span> LIVE NOW</h2>
@@ -213,6 +220,7 @@ let balance=Number(localStorage.getItem("crisonBalance"))||10000;
 let bets=[],authMode="login",currentUser=null,selectedNetwork="MTN",withdrawNetwork="MTN",currentLeague="All";
 let myBets=JSON.parse(localStorage.getItem("crisonMyBets")||"[]");
 let flightTimer=null,flightMult=1,flightStake=0,crashAt=2;
+let aviatorHistory=JSON.parse(localStorage.getItem("crisonAviatorHistory")||"[]");
 
 const live=[
 ["🇺🇬 Uganda","Vipers SC","KCCA FC",1,0,67,1.45,3.80,5.50],
@@ -241,6 +249,17 @@ function saveBalance(){
 }
 function closeModal(id){document.getElementById(id).style.display="none";}
 
+function showAviatorHistory(){
+ document.getElementById("aviatorHistory").innerHTML=aviatorHistory.length?
+ aviatorHistory.map(x=>`<span class="${x>=10?"mega":x>=2?"high":"low"}">${x.toFixed(2)}x</span>`).join(""):
+ "<span>No rounds yet</span>";
+}
+function addAviatorHistory(x){
+ aviatorHistory.unshift(Number(x.toFixed(2)));
+ aviatorHistory=aviatorHistory.slice(0,10);
+ localStorage.setItem("crisonAviatorHistory",JSON.stringify(aviatorHistory));
+ showAviatorHistory();
+}
 function startFlight(){
  if(!currentUser){openAuth("login");return;}
  let stake=Number(document.getElementById("aviatorStake").value);
@@ -253,6 +272,7 @@ function startFlight(){
  document.getElementById("startFlight").disabled=true;
  document.getElementById("cashOutFlight").disabled=false;
  document.getElementById("plane").innerText="✈️";
+ document.getElementById("plane").style.transform="none";
  msg.innerText="Flying... cash out before it crashes!";
  flightTimer=setInterval(()=>{
   flightMult*=1.03;
@@ -264,6 +284,7 @@ function startFlight(){
    document.getElementById("plane").innerText="💥";
    document.getElementById("multiplier").innerText=crashAt.toFixed(2)+"x";
    msg.innerText="💥 Crashed at "+crashAt.toFixed(2)+"x! You lost "+flightStake.toLocaleString()+" credits.";
+   addAviatorHistory(crashAt);
    document.getElementById("startFlight").disabled=false;
    document.getElementById("cashOutFlight").disabled=true;
    document.getElementById("cashOutFlight").innerText="💰 Cash Out";
@@ -276,6 +297,7 @@ function cashOutFlight(){
  let win=Math.round(flightStake*flightMult);
  balance+=win;saveBalance();
  document.getElementById("aviatorMsg").innerText="🎉 Cashed out at "+flightMult.toFixed(2)+"x! +"+win.toLocaleString()+" credits.";
+ addAviatorHistory(flightMult);
  document.getElementById("startFlight").disabled=false;
  document.getElementById("cashOutFlight").disabled=true;
  document.getElementById("cashOutFlight").innerText="💰 Cash Out";
@@ -466,7 +488,7 @@ function placeBet(){
  msg.innerText="✅ Demo bet placed! Possible return: "+possible.toLocaleString()+" credits. Check My Bets for Cash Out.";
  bets=[];showSlip();
 }
-loadLive();loadMatches(matches);saveBalance();
+loadLive();loadMatches(matches);saveBalance();showAviatorHistory();
 let savedLogin=localStorage.getItem("crisonLoggedIn");
 if(savedLogin)loginUser(savedLogin);
 </script>
