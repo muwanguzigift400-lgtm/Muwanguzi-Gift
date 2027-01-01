@@ -9,10 +9,11 @@
 body{background:#0f172a;color:#111}
 header{background:#020617;color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;gap:8px}
 .logo{font-size:22px;font-weight:bold;color:#22c55e}.logo span{color:#fff}
-.topbtns{display:flex;gap:7px;align-items:center}
+.topbtns{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .balance{background:#16a34a;color:#fff;padding:9px 12px;border-radius:20px;font-weight:bold;font-size:13px}
 .loginBtn{background:#fff;border:none;padding:9px 13px;border-radius:20px;font-weight:bold}
 .signupBtn{background:#facc15;border:none;padding:9px 13px;border-radius:20px;font-weight:bold}
+.depositBtn{background:#22c55e;color:#fff;border:none;padding:9px 13px;border-radius:20px;font-weight:bold}
 .hero{background:linear-gradient(135deg,#16a34a,#2563eb);color:#fff;padding:26px 5%}
 .hero h1{font-size:30px;margin-bottom:8px}
 .search{width:94%;max-width:1100px;margin:16px auto 0}
@@ -20,26 +21,31 @@ header{background:#020617;color:#fff;padding:14px 5%;display:flex;justify-conten
 .container{width:94%;max-width:1100px;margin:16px auto;display:grid;grid-template-columns:1fr 320px;gap:18px}
 .card{background:#fff;padding:16px;border-radius:14px;margin-bottom:12px}
 .league{color:#16a34a;font-size:13px;margin-bottom:6px}
-.teams strong{font-size:16px}
-.time{color:#666;font-size:13px;margin:4px 0}
+.teams strong{font-size:16px}.time{color:#666;font-size:13px;margin:4px 0}
 .marketTitle{font-size:13px;color:#475569;font-weight:bold;margin:12px 0 6px}
 .odds{display:flex;gap:7px;flex-wrap:wrap}
-.odds button{flex:1;min-width:82px;border:none;background:#e2e8f0;padding:11px 8px;border-radius:9px;font-weight:bold;font-size:14px}
-.odds button:active{background:#16a34a;color:#fff}
+.odds button{flex:1;min-width:82px;border:none;background:#e2e8f0;padding:11px 8px;border-radius:9px;font-weight:bold}
 .slip{position:sticky;top:76px}
-.slip-item{background:#f1f5f9;padding:11px;border-radius:9px;margin:9px 0;display:flex;justify-content:space-between;gap:8px}
+.slip-item{background:#f1f5f9;padding:11px;border-radius:9px;margin:9px 0;display:flex;justify-content:space-between}
 input.stake{width:100%;padding:13px;margin:12px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
 .place{width:100%;padding:14px;background:#16a34a;color:#fff;border:none;border-radius:9px;font-weight:bold}
 .clear{width:100%;padding:11px;margin-top:8px;background:#dc2626;color:#fff;border:none;border-radius:9px}
 #msg{margin-top:12px;font-weight:bold;color:#16a34a}
 footer{color:#cbd5e1;text-align:center;padding:25px}
-.modal{display:none;position:fixed;inset:0;background:#000000aa;z-index:20;padding:20px}
-.modalBox{background:#fff;max-width:400px;margin:60px auto;padding:24px;border-radius:16px}
+.modal{display:none;position:fixed;inset:0;background:#000000aa;z-index:20;padding:20px;overflow:auto}
+.modalBox{background:#fff;max-width:400px;margin:50px auto;padding:24px;border-radius:16px}
 .modalBox p{color:#666;font-size:14px;margin:8px 0 14px}
-.modalBox input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
+.modalBox input,.modalBox select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;background:#fff}
 .modalBox button{width:100%;padding:13px;border:none;border-radius:9px;font-weight:bold;margin-top:8px}
 .green{background:#16a34a;color:#fff}.grey{background:#e5e7eb}
-#authMsg{color:#dc2626;font-weight:bold}
+.network{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.network button{padding:16px;border-radius:12px;border:2px solid #ddd;font-weight:bold;font-size:16px}
+.mtn{background:#ffcc00}.airtel{background:#e40000;color:#fff}
+.network button.selected{outline:4px solid #16a34a}
+.amounts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.amounts button{flex:1;padding:11px;border:none;background:#e2e8f0;border-radius:9px;font-weight:bold}
+#authMsg,#depositMsg{font-weight:bold;margin-top:10px}
+#authMsg{color:#dc2626}#depositMsg{color:#16a34a}
 @media(max-width:800px){.container{grid-template-columns:1fr}.slip{position:static}.balance{display:none}}
 </style>
 </head>
@@ -48,6 +54,7 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 <div class="logo">Crison<span>Bet.ug</span></div>
 <div class="topbtns">
 <div class="balance">Credits: <span id="balance">10000</span></div>
+<button class="depositBtn" onclick="openDeposit()">+ Deposit</button>
 <span id="userArea">
 <button class="loginBtn" onclick="openAuth('login')">Login</button>
 <button class="signupBtn" onclick="openAuth('signup')">Sign Up</button>
@@ -86,13 +93,39 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 <input id="authPhone" placeholder="Phone number e.g. 07XXXXXXXX">
 <input id="authPass" type="password" placeholder="Password">
 <button class="green" onclick="submitAuth()" id="authBtn">Login</button>
-<button class="grey" onclick="closeAuth()">Cancel</button>
+<button class="grey" onclick="closeModal('authModal')">Cancel</button>
 <p id="authMsg"></p>
 </div>
 </div>
 
+<div class="modal" id="depositModal">
+<div class="modalBox">
+<h2>Demo Deposit</h2>
+<p>This adds virtual credits only. No real money is taken. Never enter a real MoMo PIN here.</p>
+
+<p><b>Choose network:</b></p>
+<div class="network">
+<button class="mtn selected" id="mtnBtn" onclick="selectNetwork('MTN')">MTN</button>
+<button class="airtel" id="airtelBtn" onclick="selectNetwork('Airtel')">Airtel</button>
+</div>
+
+<p><b>Choose amount:</b></p>
+<div class="amounts">
+<button onclick="setAmount(1000)">1,000</button>
+<button onclick="setAmount(5000)">5,000</button>
+<button onclick="setAmount(10000)">10,000</button>
+<button onclick="setAmount(50000)">50,000</button>
+</div>
+
+<input id="depositAmount" type="number" placeholder="Or type amount e.g. 2000">
+<button class="green" onclick="confirmDeposit()">Confirm Demo Deposit</button>
+<button class="grey" onclick="closeModal('depositModal')">Cancel</button>
+<p id="depositMsg"></p>
+</div>
+</div>
+
 <script>
-let balance=10000,bets=[],authMode="login",currentUser=null;
+let balance=10000,bets=[],authMode="login",currentUser=null,selectedNetwork="MTN";
 
 const matches=[
 ["🇺🇬 Uganda","Vipers SC","KCCA FC",2.10,3.00,2.40],
@@ -109,59 +142,54 @@ const matches=[
 ["🇫🇷 France","PSG","Marseille",1.55,4.00,3.80]
 ];
 
-function btn(id,label,name,odd){
- return `<button onclick="addBet('${id}','${name}',${odd})">${label}<br>${odd.toFixed(2)}</button>`;
+function closeModal(id){document.getElementById(id).style.display="none";}
+
+function openDeposit(){
+ if(!currentUser){openAuth("login");document.getElementById("msg").innerText="Login first to deposit demo credits.";return;}
+ document.getElementById("depositModal").style.display="block";
+ document.getElementById("depositMsg").innerText="";
 }
+function selectNetwork(n){
+ selectedNetwork=n;
+ document.getElementById("mtnBtn").classList.toggle("selected",n==="MTN");
+ document.getElementById("airtelBtn").classList.toggle("selected",n==="Airtel");
+}
+function setAmount(a){document.getElementById("depositAmount").value=a;}
+function confirmDeposit(){
+ let amount=Number(document.getElementById("depositAmount").value);
+ let msg=document.getElementById("depositMsg");
+ if(!amount||amount<=0){msg.innerText="Enter an amount first.";return;}
+ balance+=amount;
+ document.getElementById("balance").innerText=balance;
+ msg.innerText="✅ "+selectedNetwork+" demo deposit successful! +"+amount+" credits. New balance: "+balance;
+ setTimeout(()=>closeModal("depositModal"),1600);
+}
+
+function btn(id,label,name,odd){return `<button onclick="addBet('${id}','${name}',${odd})">${label}<br>${odd.toFixed(2)}</button>`;}
 
 function loadMatches(list){
  document.getElementById("matches").innerHTML=list.length?list.map(m=>{
-  let i=matches.indexOf(m), home=m[1], away=m[2];
-  return `<div class="card">
-  <p class="league"><b>${m[0]}</b></p>
+  let i=matches.indexOf(m),home=m[1],away=m[2];
+  return `<div class="card"><p class="league"><b>${m[0]}</b></p>
   <div class="teams"><strong>${home}</strong><p class="time">vs</p><strong>${away}</strong></div>
-
-  <p class="marketTitle">Match Result</p>
-  <div class="odds">
-    ${btn(i+"-1x2","1",home,m[3])}
-    ${btn(i+"-1x2","X","Draw - "+home+" vs "+away,m[4])}
-    ${btn(i+"-1x2","2",away,m[5])}
-  </div>
-
-  <p class="marketTitle">Over / Under 2.5 Goals</p>
-  <div class="odds">
-    ${btn(i+"-ou","Over 2.5","Over 2.5 - "+home+" vs "+away,1.85)}
-    ${btn(i+"-ou","Under 2.5","Under 2.5 - "+home+" vs "+away,1.85)}
-  </div>
-
-  <p class="marketTitle">Both Teams To Score</p>
-  <div class="odds">
-    ${btn(i+"-btts","Yes","BTTS Yes - "+home+" vs "+away,1.75)}
-    ${btn(i+"-btts","No","BTTS No - "+home+" vs "+away,1.95)}
-  </div>
-
-  <p class="marketTitle">Double Chance</p>
-  <div class="odds">
-    ${btn(i+"-dc","1X","1X - "+home+" or Draw",1.30)}
-    ${btn(i+"-dc","12","12 - "+home+" or "+away,1.28)}
-    ${btn(i+"-dc","X2","X2 - Draw or "+away,1.35)}
-  </div>
+  <p class="marketTitle">Match Result</p><div class="odds">${btn(i+"-1x2","1",home,m[3])}${btn(i+"-1x2","X","Draw - "+home+" vs "+away,m[4])}${btn(i+"-1x2","2",away,m[5])}</div>
+  <p class="marketTitle">Over / Under 2.5 Goals</p><div class="odds">${btn(i+"-ou","Over 2.5","Over 2.5 - "+home+" vs "+away,1.85)}${btn(i+"-ou","Under 2.5","Under 2.5 - "+home+" vs "+away,1.85)}</div>
+  <p class="marketTitle">Both Teams To Score</p><div class="odds">${btn(i+"-btts","Yes","BTTS Yes - "+home+" vs "+away,1.75)}${btn(i+"-btts","No","BTTS No - "+home+" vs "+away,1.95)}</div>
+  <p class="marketTitle">Double Chance</p><div class="odds">${btn(i+"-dc","1X","1X - "+home+" or Draw",1.30)}${btn(i+"-dc","12","12 - "+home+" or "+away,1.28)}${btn(i+"-dc","X2","X2 - Draw or "+away,1.35)}</div>
   </div>`;
  }).join(""):"<div class='card'>No team found</div>";
 }
-
 document.getElementById("search").addEventListener("input",function(){
  let q=this.value.toLowerCase();
  loadMatches(matches.filter(m=>(m[0]+" "+m[1]+" "+m[2]).toLowerCase().includes(q)));
 });
 
 function openAuth(mode){
- authMode=mode;
- document.getElementById("authModal").style.display="block";
+ authMode=mode;document.getElementById("authModal").style.display="block";
  document.getElementById("authTitle").innerText=mode==="signup"?"Create Account":"Login";
  document.getElementById("authBtn").innerText=mode==="signup"?"Sign Up":"Login";
  document.getElementById("authName").style.display=mode==="signup"?"block":"none";
 }
-function closeAuth(){document.getElementById("authModal").style.display="none";}
 function submitAuth(){
  let name=document.getElementById("authName").value.trim();
  let phone=document.getElementById("authPhone").value.trim();
@@ -169,31 +197,24 @@ function submitAuth(){
  let msg=document.getElementById("authMsg");
  if(!phone||!pass){msg.innerText="Enter phone and password";return;}
  if(authMode==="signup"){
-   if(!name){msg.innerText="Enter your name";return;}
-   localStorage.setItem("crisonUser",JSON.stringify({name,phone,pass}));
-   loginUser(name);
+  if(!name){msg.innerText="Enter your name";return;}
+  localStorage.setItem("crisonUser",JSON.stringify({name,phone,pass}));loginUser(name);
  }else{
-   let saved=JSON.parse(localStorage.getItem("crisonUser")||"null");
-   if(!saved){msg.innerText="No account found. Sign up first.";return;}
-   if(saved.phone!==phone||saved.pass!==pass){msg.innerText="Wrong phone or password";return;}
-   loginUser(saved.name);
+  let saved=JSON.parse(localStorage.getItem("crisonUser")||"null");
+  if(!saved){msg.innerText="No account found. Sign up first.";return;}
+  if(saved.phone!==phone||saved.pass!==pass){msg.innerText="Wrong phone or password";return;}
+  loginUser(saved.name);
  }
 }
 function loginUser(name){
- currentUser=name;closeAuth();
- document.getElementById("welcomeText").innerText="Welcome back, "+name+"! You have 10000 demo credits.";
+ currentUser=name;closeModal("authModal");
+ document.getElementById("welcomeText").innerText="Welcome back, "+name+"! Balance: "+balance+" demo credits.";
  document.getElementById("userArea").innerHTML=`<button class="loginBtn" onclick="location.reload()">👤 ${name} | Logout</button>`;
 }
 
-function addBet(id,name,odd){
- bets=bets.filter(b=>b.id!==id);
- bets.push({id,name,odd});
- showSlip();
-}
+function addBet(id,name,odd){bets=bets.filter(b=>b.id!==id);bets.push({id,name,odd});showSlip();}
 function showSlip(){
- document.getElementById("slip").innerHTML=bets.length?
- bets.map(b=>`<div class="slip-item"><span>${b.name}</span><b>${b.odd.toFixed(2)}</b></div>`).join(""):
- "<p>No selections yet. Tap an odd.</p>";
+ document.getElementById("slip").innerHTML=bets.length?bets.map(b=>`<div class="slip-item"><span>${b.name}</span><b>${b.odd.toFixed(2)}</b></div>`).join(""):"<p>No selections yet. Tap an odd.</p>";
  updateReturn();
 }
 function updateReturn(){
@@ -205,12 +226,11 @@ function updateReturn(){
 document.getElementById("stake").addEventListener("input",updateReturn);
 function clearSlip(){bets=[];document.getElementById("msg").innerText="";showSlip();}
 function placeBet(){
- let stake=Number(document.getElementById("stake").value);
- let msg=document.getElementById("msg");
+ let stake=Number(document.getElementById("stake").value),msg=document.getElementById("msg");
  if(!currentUser){openAuth("login");msg.innerText="Login first to place a demo bet.";return;}
  if(!bets.length){msg.innerText="Select at least one market first.";return;}
  if(!stake||stake<=0){msg.innerText="Enter a stake.";return;}
- if(stake>balance){msg.innerText="Not enough demo credits.";return;}
+ if(stake>balance){msg.innerText="Not enough credits. Tap + Deposit.";return;}
  balance-=stake;document.getElementById("balance").innerText=balance;
  let total=bets.reduce((a,b)=>a*b.odd,1);
  msg.innerText="✅ Demo bet placed! Possible return: "+Math.round(stake*total)+" credits";
