@@ -41,6 +41,15 @@ header{background:#020617;color:#fff;padding:12px 4%;display:flex;justify-conten
 #aviatorHistory .low{background:#dc2626;color:#fff}
 #aviatorHistory .high{background:#16a34a;color:#fff}
 #aviatorHistory .mega{background:#facc15;color:#111}
+.wheelBox{width:94%;max-width:1100px;margin:14px auto 0;background:linear-gradient(135deg,#581c87,#be185d);color:#fff;padding:24px;border-radius:18px;text-align:center}
+.wheelBox h2{font-size:24px}
+.pointer{font-size:34px;line-height:1}
+#wheel{width:260px;height:260px;margin:6px auto;border-radius:50%;border:8px solid #facc15;position:relative;transition:transform 4s cubic-bezier(.15,.9,.25,1);background:conic-gradient(#dc2626 0 45deg,#f97316 45deg 90deg,#facc15 90deg 135deg,#22c55e 135deg 180deg,#2563eb 180deg 225deg,#7c3aed 225deg 270deg,#ec4899 270deg 315deg,#14b8a6 315deg 360deg)}
+#wheel span{position:absolute;left:50%;top:50%;font-weight:bold;font-size:15px;color:#fff;text-shadow:1px 1px 3px #000}
+#wheelCenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#111;width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px;text-align:center}
+#spinBtn{background:#facc15;color:#111;border:none;padding:16px 34px;border-radius:14px;font-weight:bold;font-size:18px;margin-top:14px}
+#spinBtn:disabled{opacity:.5}
+#spinMsg{margin-top:12px;font-weight:bold;min-height:24px;font-size:17px}
 .liveGrid{width:94%;max-width:1100px;margin:12px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .liveCard{background:#1e293b;color:#fff;padding:16px;border-radius:14px;border:1px solid #334155}
 .liveCard .minute{color:#ef4444;font-weight:bold;font-size:13px}
@@ -123,6 +132,25 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 </div>
 <p style="margin-top:16px;font-size:13px;color:#cbd5e1">Last rounds:</p>
 <div id="aviatorHistory"></div>
+</section>
+
+<section class="wheelBox">
+<h2>🎡 Spin the Wheel</h2>
+<p>Each spin costs 500 credits. Win up to 10,000!</p>
+<div class="pointer">▼</div>
+<div id="wheel">
+<span style="transform:rotate(22deg) translateY(-95px)">0</span>
+<span style="transform:rotate(67deg) translateY(-95px)">100</span>
+<span style="transform:rotate(112deg) translateY(-95px)">200</span>
+<span style="transform:rotate(157deg) translateY(-95px)">500</span>
+<span style="transform:rotate(202deg) translateY(-95px)">1,000</span>
+<span style="transform:rotate(247deg) translateY(-95px)">2,000</span>
+<span style="transform:rotate(292deg) translateY(-95px)">5,000</span>
+<span style="transform:rotate(337deg) translateY(-95px)">10,000</span>
+<div id="wheelCenter">CRISON<br>🎡</div>
+</div>
+<button id="spinBtn" onclick="spinWheel()">🎡 SPIN - 500 credits</button>
+<p id="spinMsg"></p>
 </section>
 
 <h2 class="sectionTitle"><span class="liveDot">●</span> LIVE NOW</h2>
@@ -230,7 +258,7 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 let balance=Number(localStorage.getItem("crisonBalance"))||10000;
 let bets=[],authMode="login",currentUser=null,selectedNetwork="MTN",withdrawNetwork="MTN",currentLeague="All";
 let myBets=JSON.parse(localStorage.getItem("crisonMyBets")||"[]");
-let flightTimer=null,flightMult=1,flightStake=0,crashAt=2;
+let flightTimer=null,flightMult=1,flightStake=0,crashAt=2,wheelDeg=0,spinning=false;
 let aviatorHistory=JSON.parse(localStorage.getItem("crisonAviatorHistory")||"[]");
 
 const live=[
@@ -290,6 +318,33 @@ function claimFree(){
  localStorage.setItem("crisonFreeDate",today);
  saveBalance();
  msg.innerText="🎉 +10,000 FREE credits added! New balance: "+balance.toLocaleString();
+}
+
+function spinWheel(){
+ let msg=document.getElementById("spinMsg");
+ if(spinning)return;
+ if(!currentUser){openAuth("login");msg.innerText="Login first to spin.";return;}
+ if(balance<500){msg.innerText="Not enough credits. Claim free credits or deposit.";return;}
+ spinning=true;
+ balance-=500;saveBalance();
+ document.getElementById("spinBtn").disabled=true;
+ msg.innerText="🎡 Spinning...";
+ const prizes=[0,100,200,500,1000,2000,5000,10000];
+ const weights=[25,20,20,15,10,6,3,1];
+ let r=Math.random()*100,index=0;
+ for(let i=0;i<weights.length;i++){r-=weights[i];if(r<=0){index=i;break;}}
+ let target=360-(index*45+22.5);
+ let current=((wheelDeg%360)+360)%360;
+ let extra=(target-current+360)%360;
+ wheelDeg+=360*5+extra;
+ document.getElementById("wheel").style.transform="rotate("+wheelDeg+"deg)";
+ setTimeout(()=>{
+  let prize=prizes[index];
+  balance+=prize;saveBalance();
+  msg.innerText=prize>0?"🎉 You won "+prize.toLocaleString()+" credits! New balance: "+balance.toLocaleString():"😢 0 credits. Try again!";
+  document.getElementById("spinBtn").disabled=false;
+  spinning=false;
+ },4200);
 }
 
 function makeCode(){
@@ -565,4 +620,4 @@ let savedLogin=localStorage.getItem("crisonLoggedIn");
 if(savedLogin)loginUser(savedLogin);
 </script>
 </body>
-</html>  
+</html>
