@@ -23,6 +23,17 @@ header{background:#020617;color:#fff;padding:12px 4%;display:flex;justify-conten
 .sectionTitle{width:94%;max-width:1100px;margin:20px auto 0;color:#fff;font-size:20px}
 .liveDot{color:#ef4444;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.25}}
+.aviator{width:94%;max-width:1100px;margin:14px auto 0;background:linear-gradient(135deg,#1e1b4b,#7c2d12);color:#fff;padding:22px;border-radius:18px;text-align:center}
+.aviator h2{font-size:24px}
+#plane{font-size:54px;margin:14px 0;transition:transform .2s}
+#multiplier{font-size:44px;font-weight:bold;color:#facc15}
+#aviatorMsg{margin:10px 0;font-weight:bold;min-height:22px}
+.aviator input{width:100%;max-width:320px;padding:14px;border:none;border-radius:10px;font-size:16px;text-align:center}
+.aviatorBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.aviatorBtns button{padding:15px 24px;border:none;border-radius:12px;font-weight:bold;font-size:16px}
+#startFlight{background:#22c55e;color:#fff}
+#cashOutFlight{background:#facc15;color:#111}
+.aviatorBtns button:disabled{opacity:.45}
 .liveGrid{width:94%;max-width:1100px;margin:12px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .liveCard{background:#1e293b;color:#fff;padding:16px;border-radius:14px;border:1px solid #334155}
 .liveCard .minute{color:#ef4444;font-weight:bold;font-size:13px}
@@ -86,6 +97,19 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 <h1>Welcome to CrisonBet.ug ⚽</h1>
 <p id="welcomeText">Demo sports predictions with virtual credits only. No real money.</p>
 <span class="bonus">🎁 Demo Bonus: Deposit 10,000+ and test your luck</span>
+</section>
+
+<section class="aviator">
+<h2>✈️ Crison Aviator</h2>
+<p>Cash out before the plane flies away!</p>
+<div id="plane">✈️</div>
+<div id="multiplier">1.00x</div>
+<p id="aviatorMsg">Enter a stake and start the flight.</p>
+<input id="aviatorStake" type="number" placeholder="Stake e.g. 500">
+<div class="aviatorBtns">
+<button id="startFlight" onclick="startFlight()">▶ Start Flight</button>
+<button id="cashOutFlight" onclick="cashOutFlight()" disabled>💰 Cash Out</button>
+</div>
 </section>
 
 <h2 class="sectionTitle"><span class="liveDot">●</span> LIVE NOW</h2>
@@ -188,6 +212,7 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 let balance=Number(localStorage.getItem("crisonBalance"))||10000;
 let bets=[],authMode="login",currentUser=null,selectedNetwork="MTN",withdrawNetwork="MTN",currentLeague="All";
 let myBets=JSON.parse(localStorage.getItem("crisonMyBets")||"[]");
+let flightTimer=null,flightMult=1,flightStake=0,crashAt=2;
 
 const live=[
 ["🇺🇬 Uganda","Vipers SC","KCCA FC",1,0,67,1.45,3.80,5.50],
@@ -215,6 +240,46 @@ function saveBalance(){
  if(currentUser)document.getElementById("welcomeText").innerText="Welcome back, "+currentUser+"! Balance: "+balance.toLocaleString()+" demo credits.";
 }
 function closeModal(id){document.getElementById(id).style.display="none";}
+
+function startFlight(){
+ if(!currentUser){openAuth("login");return;}
+ let stake=Number(document.getElementById("aviatorStake").value);
+ let msg=document.getElementById("aviatorMsg");
+ if(!stake||stake<=0){msg.innerText="Enter a stake first, e.g. 500";return;}
+ if(stake>balance){msg.innerText="Not enough credits. Tap + Deposit.";return;}
+ flightStake=stake;flightMult=1;
+ crashAt=Math.max(1.05,Math.min(20,0.97/(1-Math.random())));
+ balance-=stake;saveBalance();
+ document.getElementById("startFlight").disabled=true;
+ document.getElementById("cashOutFlight").disabled=false;
+ document.getElementById("plane").innerText="✈️";
+ msg.innerText="Flying... cash out before it crashes!";
+ flightTimer=setInterval(()=>{
+  flightMult*=1.03;
+  document.getElementById("multiplier").innerText=flightMult.toFixed(2)+"x";
+  document.getElementById("plane").style.transform="translateX("+Math.min(120,(flightMult-1)*40)+"px) translateY(-"+Math.min(30,(flightMult-1)*10)+"px)";
+  document.getElementById("cashOutFlight").innerText="💰 Cash Out "+Math.round(flightStake*flightMult).toLocaleString();
+  if(flightMult>=crashAt){
+   clearInterval(flightTimer);flightTimer=null;
+   document.getElementById("plane").innerText="💥";
+   document.getElementById("multiplier").innerText=crashAt.toFixed(2)+"x";
+   msg.innerText="💥 Crashed at "+crashAt.toFixed(2)+"x! You lost "+flightStake.toLocaleString()+" credits.";
+   document.getElementById("startFlight").disabled=false;
+   document.getElementById("cashOutFlight").disabled=true;
+   document.getElementById("cashOutFlight").innerText="💰 Cash Out";
+  }
+ },100);
+}
+function cashOutFlight(){
+ if(!flightTimer)return;
+ clearInterval(flightTimer);flightTimer=null;
+ let win=Math.round(flightStake*flightMult);
+ balance+=win;saveBalance();
+ document.getElementById("aviatorMsg").innerText="🎉 Cashed out at "+flightMult.toFixed(2)+"x! +"+win.toLocaleString()+" credits.";
+ document.getElementById("startFlight").disabled=false;
+ document.getElementById("cashOutFlight").disabled=true;
+ document.getElementById("cashOutFlight").innerText="💰 Cash Out";
+}
 
 function openDeposit(){
  if(!currentUser){openAuth("login");return;}
