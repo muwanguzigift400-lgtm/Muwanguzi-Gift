@@ -333,8 +333,14 @@ function submitAuth(){
  }
 }
 function loginUser(name){
- currentUser=name;closeModal("authModal");saveBalance();
- document.getElementById("userArea").innerHTML=`<button class="loginBtn" onclick="location.reload()">👤 ${name} | Logout</button>`;
+ currentUser=name;
+ localStorage.setItem("crisonLoggedIn",name);
+ closeModal("authModal");saveBalance();
+ document.getElementById("userArea").innerHTML=`<button class="loginBtn" onclick="logout()">👤 ${name} | Logout</button>`;
+}
+function logout(){
+ localStorage.removeItem("crisonLoggedIn");
+ location.reload();
 }
 
 function addBet(id,name,odd){
@@ -368,6 +374,8 @@ function placeBet(){
  bets=[];showSlip();
 }
 loadLive();loadMatches(matches);saveBalance();
+let savedLogin=localStorage.getItem("crisonLoggedIn");
+if(savedLogin)loginUser(savedLogin);
 </script>
 </body>
 </html>
