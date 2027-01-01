@@ -27,29 +27,24 @@ footer{text-align:center;padding:25px;color:#666}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">⚽ 25Bet DEMO</div>
-<div class="balance">Demo Credits: <span id="balance">10000</span></div>
-</header>
+<header><div class="logo">⚽ 25Bet DEMO</div><div class="balance">Demo Credits: <span id="balance">10000</span></div></header>
 <div class="container">
 <section class="hero"><h1>Welcome to 25Bet</h1><p>Sports prediction practice using virtual credits only. No real money.</p></section>
 <div class="layout">
 <main>
-<div class="card"><h2>⚽ Football</h2></div>
+<div class="card"><h2>🇺🇬 Uganda Premier League</h2></div>
+<div class="card"><div class="match"><div class="teams"><strong>Vipers SC</strong>vs<strong>KCCA FC</strong></div><div class="odds"><button onclick="addBet('Vipers SC',2.10)">2.10</button><button onclick="addBet('Draw',3.00)">3.00</button><button onclick="addBet('KCCA FC',2.40)">2.40</button></div></div></div>
+<div class="card"><div class="match"><div class="teams"><strong>SC Villa</strong>vs<strong>Express FC</strong></div><div class="odds"><button onclick="addBet('SC Villa',1.95)">1.95</button><button onclick="addBet('Draw',3.10)">3.10</button><button onclick="addBet('Express FC',2.70)">2.70</button></div></div></div>
+<div class="card"><div class="match"><div class="teams"><strong>BUL FC</strong>vs<strong>URA FC</strong></div><div class="odds"><button onclick="addBet('BUL FC',2.20)">2.20</button><button onclick="addBet('Draw',2.90)">2.90</button><button onclick="addBet('URA FC',2.30)">2.30</button></div></div></div>
+<div class="card"><h2>⚽ Europe</h2></div>
 <div class="card"><div class="match"><div class="teams"><strong>Manchester City</strong>vs<strong>Arsenal</strong></div><div class="odds"><button onclick="addBet('Manchester City',1.80)">1.80</button><button onclick="addBet('Draw',3.40)">3.40</button><button onclick="addBet('Arsenal',2.20)">2.20</button></div></div></div>
 <div class="card"><div class="match"><div class="teams"><strong>Liverpool</strong>vs<strong>Chelsea</strong></div><div class="odds"><button onclick="addBet('Liverpool',1.70)">1.70</button><button onclick="addBet('Draw',3.60)">3.60</button><button onclick="addBet('Chelsea',2.50)">2.50</button></div></div></div>
 <div class="card"><div class="match"><div class="teams"><strong>Barcelona</strong>vs<strong>Real Madrid</strong></div><div class="odds"><button onclick="addBet('Barcelona',2.00)">2.00</button><button onclick="addBet('Draw',3.30)">3.30</button><button onclick="addBet('Real Madrid',2.10)">2.10</button></div></div></div>
+<div class="card"><div class="match"><div class="teams"><strong>Arsenal</strong>vs<strong>Tottenham</strong></div><div class="odds"><button onclick="addBet('Arsenal',1.65)">1.65</button><button onclick="addBet('Draw',3.80)">3.80</button><button onclick="addBet('Tottenham',2.90)">2.90</button></div></div></div>
+<div class="card"><div class="match"><div class="teams"><strong>Manchester United</strong>vs<strong>Newcastle</strong></div><div class="odds"><button onclick="addBet('Manchester United',2.30)">2.30</button><button onclick="addBet('Draw',3.30)">3.30</button><button onclick="addBet('Newcastle',2.10)">2.10</button></div></div></div>
 </main>
-<aside class="card">
-<h2>Bet Slip</h2>
-<div id="slip"><p>No selections yet</p></div>
-<input id="stake" type="number" placeholder="Enter demo stake">
-<button class="place-btn" onclick="placeBet()">Place Demo Bet</button>
-<button class="clear-btn" onclick="clearSlip()">Clear</button>
-<p id="msg"></p>
-</aside>
-</div>
-</div>
+<aside class="card"><h2>Bet Slip</h2><div id="slip"><p>No selections yet</p></div><input id="stake" type="number" placeholder="Enter demo stake"><button class="place-btn" onclick="placeBet()">Place Demo Bet</button><button class="clear-btn" onclick="clearSlip()">Clear</button><p id="msg"></p></aside>
+</div></div>
 <footer>25Bet Demo - Virtual credits only</footer>
 <script>
 let bets=[],balance=10000;
