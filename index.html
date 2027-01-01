@@ -62,6 +62,8 @@ header{background:#020617;color:#fff;padding:12px 4%;display:flex;justify-conten
 input.stake{width:100%;padding:13px;margin:12px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
 .place{width:100%;padding:14px;background:#16a34a;color:#fff;border:none;border-radius:9px;font-weight:bold}
 .clear{width:100%;padding:11px;margin-top:8px;background:#dc2626;color:#fff;border:none;border-radius:9px}
+.codeBtn{width:100%;padding:12px;margin-top:8px;background:#2563eb;color:#fff;border:none;border-radius:9px;font-weight:bold}
+#bookingCode{margin-top:10px;font-weight:bold;color:#2563eb;text-align:center;font-size:18px}
 #msg{margin-top:12px;font-weight:bold;color:#16a34a}
 footer{color:#cbd5e1;text-align:center;padding:25px}
 .modal{display:none;position:fixed;inset:0;background:#000000aa;z-index:20;padding:20px;overflow:auto}
@@ -148,6 +150,10 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 <p>Total odds: <b id="totalOdds">0.00</b></p>
 <p>Possible return: <b id="possible">0</b></p><br>
 <button class="place" onclick="placeBet()">Place Demo Bet</button>
+<button class="codeBtn" onclick="generateCode()">🎟️ Generate Booking Code</button>
+<p id="bookingCode"></p>
+<input class="stake" id="loadCode" placeholder="Enter booking code e.g. CRISON-48291">
+<button class="codeBtn" onclick="loadBookingCode()">Load Booking Code</button>
 <button class="clear" onclick="clearSlip()">Clear Slip</button>
 <p id="msg"></p>
 </aside>
@@ -264,6 +270,29 @@ function saveBalance(){
 }
 function closeModal(id){document.getElementById(id).style.display="none";}
 
+function makeCode(){
+ return "CRISON-"+Math.floor(10000+Math.random()*90000);
+}
+function generateCode(){
+ let msg=document.getElementById("msg");
+ if(!bets.length){msg.innerText="Select at least one team first.";return;}
+ let code=makeCode();
+ let codes=JSON.parse(localStorage.getItem("crisonCodes")||"{}");
+ codes[code]=bets;
+ localStorage.setItem("crisonCodes",JSON.stringify(codes));
+ document.getElementById("bookingCode").innerText="🎟️ "+code;
+ msg.innerText="Share this code. Load it below to test.";
+}
+function loadBookingCode(){
+ let code=document.getElementById("loadCode").value.trim().toUpperCase();
+ let codes=JSON.parse(localStorage.getItem("crisonCodes")||"{}");
+ let msg=document.getElementById("msg");
+ if(!codes[code]){msg.innerText="❌ Code not found on this phone.";return;}
+ bets=codes[code];showSlip();
+ document.getElementById("bookingCode").innerText="🎟️ "+code;
+ msg.innerText="✅ Booking code loaded! "+bets.length+" selection(s).";
+}
+
 function showAviatorHistory(){
  document.getElementById("aviatorHistory").innerHTML=aviatorHistory.length?
  aviatorHistory.map(x=>`<span class="${x>=10?"mega":x>=2?"high":"low"}">${x.toFixed(2)}x</span>`).join(""):
@@ -376,6 +405,7 @@ function renderMyBets(){
    <button class="green" onclick="settleBet(${i},true)">Mark Won</button>
    <button class="red" onclick="settleBet(${i},false)">Mark Lost</button></div>`:"";
   return `<div class="betHistory"><p><b>${b.selections}</b></p>
+  ${b.code?`<p>🎟️ Code: <b>${b.code}</b></p>`:""}
   <p>Stake: ${b.stake.toLocaleString()} credits</p>
   <p>Total odds: ${b.odds}</p>
   <p>Possible return: <b>${b.possible.toLocaleString()}</b></p>
@@ -488,7 +518,7 @@ function updateReturn(){
  document.getElementById("possible").innerText=bets.length?Math.round(stake*total).toLocaleString():0;
 }
 document.getElementById("stake").addEventListener("input",updateReturn);
-function clearSlip(){bets=[];document.getElementById("msg").innerText="";showSlip();}
+function clearSlip(){bets=[];document.getElementById("msg").innerText="";document.getElementById("bookingCode").innerText="";showSlip();}
 function placeBet(){
  let stake=Number(document.getElementById("stake").value),msg=document.getElementById("msg");
  if(!currentUser){openAuth("login");msg.innerText="Login first.";return;}
@@ -497,10 +527,15 @@ function placeBet(){
  if(stake>balance){msg.innerText="Not enough credits. Tap + Deposit.";return;}
  let total=bets.reduce((a,b)=>a*b.odd,1);
  let possible=Math.round(stake*total);
+ let code=makeCode();
+ let codes=JSON.parse(localStorage.getItem("crisonCodes")||"{}");
+ codes[code]=bets;
+ localStorage.setItem("crisonCodes",JSON.stringify(codes));
  balance-=stake;saveBalance();
- myBets.unshift({selections:bets.map(b=>b.name+" @ "+b.odd.toFixed(2)).join(" + "),stake,odds:total.toFixed(2),possible,status:"Pending",date:new Date().toLocaleString()});
+ myBets.unshift({code,selections:bets.map(b=>b.name+" @ "+b.odd.toFixed(2)).join(" + "),stake,odds:total.toFixed(2),possible,status:"Pending",date:new Date().toLocaleString()});
  localStorage.setItem("crisonMyBets",JSON.stringify(myBets));
- msg.innerText="✅ Demo bet placed! Possible return: "+possible.toLocaleString()+" credits. Check My Bets for Cash Out.";
+ document.getElementById("bookingCode").innerText="🎟️ "+code;
+ msg.innerText="✅ Demo bet placed! Code: "+code+" Possible return: "+possible.toLocaleString()+" credits.";
  bets=[];showSlip();
 }
 loadLive();loadMatches(matches);saveBalance();showAviatorHistory();
