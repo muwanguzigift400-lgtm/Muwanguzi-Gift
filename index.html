@@ -8,15 +8,26 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#0f172a;color:#111}
 header{background:#020617;color:#fff;padding:12px 4%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;gap:8px;flex-wrap:wrap}
-.logo{font-size:21px;font-weight:bold;color:#22c55e}.logo span{color:#fff}
+.logo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:bold;color:#22c55e}
+.logoBadge{background:linear-gradient(135deg,#22c55e,#facc15);width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.logo span{color:#fff}.logo small{display:block;color:#94a3b8;font-size:10px;letter-spacing:2px}
 .topbtns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .balance{background:#16a34a;color:#fff;padding:9px 11px;border-radius:20px;font-weight:bold;font-size:13px}
 .loginBtn,.myBetsBtn{background:#fff;border:none;padding:9px 11px;border-radius:20px;font-weight:bold;font-size:13px}
 .signupBtn{background:#facc15;border:none;padding:9px 11px;border-radius:20px;font-weight:bold;font-size:13px}
 .depositBtn{background:#22c55e;color:#fff;border:none;padding:9px 11px;border-radius:20px;font-weight:bold;font-size:13px}
 .withdrawBtn{background:#f97316;color:#fff;border:none;padding:9px 11px;border-radius:20px;font-weight:bold;font-size:13px}
-.hero{background:linear-gradient(135deg,#16a34a,#2563eb);color:#fff;padding:24px 5%}
-.hero h1{font-size:28px;margin-bottom:8px}
+.hero{background:linear-gradient(135deg,#14532d,#16a34a 45%,#2563eb);color:#fff;padding:28px 5%}
+.hero h1{font-size:30px;margin-bottom:8px}
+.hero .bonus{display:inline-block;background:#facc15;color:#111;font-weight:bold;padding:8px 13px;border-radius:20px;margin-top:14px;font-size:14px}
+.sectionTitle{width:94%;max-width:1100px;margin:20px auto 0;color:#fff;font-size:20px}
+.liveDot{color:#ef4444;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.liveGrid{width:94%;max-width:1100px;margin:12px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.liveCard{background:#1e293b;color:#fff;padding:16px;border-radius:14px;border:1px solid #334155}
+.liveCard .minute{color:#ef4444;font-weight:bold;font-size:13px}
+.liveScore{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-size:16px}
+.liveScore b{font-size:24px;color:#facc15}
 .search{width:94%;max-width:1100px;margin:16px auto 0}
 .search input{width:100%;padding:14px;border:none;border-radius:10px;font-size:16px}
 .container{width:94%;max-width:1100px;margin:16px auto;display:grid;grid-template-columns:1fr 320px;gap:18px}
@@ -26,6 +37,7 @@ header{background:#020617;color:#fff;padding:12px 4%;display:flex;justify-conten
 .marketTitle{font-size:13px;color:#475569;font-weight:bold;margin:12px 0 6px}
 .odds{display:flex;gap:7px;flex-wrap:wrap}
 .odds button{flex:1;min-width:82px;border:none;background:#e2e8f0;padding:11px 8px;border-radius:9px;font-weight:bold}
+.liveCard .odds button{background:#334155;color:#fff}
 .slip{position:sticky;top:90px}
 .slip-item{background:#f1f5f9;padding:11px;border-radius:9px;margin:9px 0;display:flex;justify-content:space-between}
 input.stake{width:100%;padding:13px;margin:12px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
@@ -54,7 +66,7 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 </head>
 <body>
 <header>
-<div class="logo">Crison<span>Bet.ug</span></div>
+<div class="logo"><div class="logoBadge">⚽</div><div>Crison<span>Bet.ug</span><small>DEMO • UGANDA</small></div></div>
 <div class="topbtns">
 <div class="balance"><span id="balance">10000</span> credits</div>
 <button class="depositBtn" onclick="openDeposit()">+ Deposit</button>
@@ -68,11 +80,16 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 </header>
 
 <section class="hero">
-<h1>Welcome to CrisonBet.ug</h1>
+<h1>Welcome to CrisonBet.ug ⚽</h1>
 <p id="welcomeText">Demo sports predictions with virtual credits only. No real money.</p>
+<span class="bonus">🎁 Demo Bonus: Deposit 10,000+ and test your luck</span>
 </section>
 
+<h2 class="sectionTitle"><span class="liveDot">●</span> LIVE NOW</h2>
+<div class="liveGrid" id="liveMatches"></div>
+
 <div class="search"><input id="search" placeholder="🔍 Search team... e.g. Arsenal, Vipers"></div>
+<h2 class="sectionTitle">Upcoming Matches</h2>
 
 <div class="container">
 <main id="matches"></main>
@@ -88,7 +105,7 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 </aside>
 </div>
 
-<footer>CrisonBet.ug Demo - Virtual credits only - Play responsibly</footer>
+<footer>⚽ CrisonBet.ug Demo - Virtual credits only - Play responsibly - 18+</footer>
 
 <div class="modal" id="authModal"><div class="modalBox">
 <h2 id="authTitle">Login</h2>
@@ -156,6 +173,11 @@ let balance=Number(localStorage.getItem("crisonBalance"))||10000;
 let bets=[],authMode="login",currentUser=null,selectedNetwork="MTN",withdrawNetwork="MTN";
 let myBets=JSON.parse(localStorage.getItem("crisonMyBets")||"[]");
 
+const live=[
+["🇺🇬 Uganda","Vipers SC","KCCA FC",1,0,67,1.45,3.80,5.50],
+["🏴󠁧󠁢󠁥󠁮󠁧󠁿 England","Arsenal","Chelsea",2,1,78,1.25,5.00,8.00],
+["🇪🇸 Spain","Barcelona","Real Madrid",1,1,54,2.40,2.90,2.80]
+];
 const matches=[
 ["🇺🇬 Uganda","Vipers SC","KCCA FC",2.10,3.00,2.40],
 ["🇺🇬 Uganda","SC Villa","Express FC",1.95,3.10,2.70],
@@ -249,6 +271,15 @@ function settleBet(i,won){
 }
 
 function btn(id,label,name,odd){return `<button onclick="addBet('${id}','${name}',${odd})">${label}<br>${odd.toFixed(2)}</button>`;}
+
+function loadLive(){
+ document.getElementById("liveMatches").innerHTML=live.map((m,i)=>`
+ <div class="liveCard">
+ <p class="minute">🔴 LIVE ${m[5]}' • ${m[0]}</p>
+ <div class="liveScore"><span>${m[1]}<br>${m[2]}</span><b>${m[3]} - ${m[4]}</b></div>
+ <div class="odds">${btn("live"+i,"1","LIVE "+m[1],m[6])}${btn("live"+i,"X","LIVE Draw - "+m[1]+" vs "+m[2],m[7])}${btn("live"+i,"2","LIVE "+m[2],m[8])}</div>
+ </div>`).join("");
+}
 function loadMatches(list){
  document.getElementById("matches").innerHTML=list.length?list.map(m=>{
   let i=matches.indexOf(m),home=m[1],away=m[2];
@@ -293,7 +324,10 @@ function loginUser(name){
  document.getElementById("userArea").innerHTML=`<button class="loginBtn" onclick="location.reload()">👤 ${name} | Logout</button>`;
 }
 
-function addBet(id,name,odd){bets=bets.filter(b=>b.id!==id);bets.push({id,name,odd});showSlip();}
+function addBet(id,name,odd){
+ bets=bets.filter(b=>b.id!==id);bets.push({id,name,odd});showSlip();
+ document.querySelector(".slip").scrollIntoView({behavior:"smooth"});
+}
 function showSlip(){
  document.getElementById("slip").innerHTML=bets.length?bets.map(b=>`<div class="slip-item"><span>${b.name}</span><b>${b.odd.toFixed(2)}</b></div>`).join(""):"<p>No selections yet. Tap an odd.</p>";
  updateReturn();
@@ -320,7 +354,7 @@ function placeBet(){
  msg.innerText="✅ Demo bet placed! Possible return: "+possible.toLocaleString()+" credits. Check My Bets.";
  bets=[];showSlip();
 }
-loadMatches(matches);saveBalance();
+loadLive();loadMatches(matches);saveBalance();
 </script>
 </body>
 </html>
