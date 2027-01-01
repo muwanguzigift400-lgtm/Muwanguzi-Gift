@@ -126,6 +126,7 @@ footer{color:#cbd5e1;text-align:center;padding:25px}
 
 <div class="tabs" id="leagueTabs">
 <button class="active" onclick="filterLeague('All',this)">🌍 All</button>
+<button onclick="filterLeague('Champions League',this)">⭐ Champions League</button>
 <button onclick="filterLeague('Uganda',this)">🇺🇬 Uganda</button>
 <button onclick="filterLeague('Kenya',this)">🇰🇪 Kenya</button>
 <button onclick="filterLeague('Tanzania',this)">🇹🇿 Tanzania</button>
@@ -228,18 +229,32 @@ const live=[
 ["🇪🇸 Spain","Barcelona","Real Madrid",1,1,54,2.40,2.90,2.80]
 ];
 const matches=[
+["⭐ Champions League","Real Madrid","Manchester City",2.40,3.40,2.30],
+["⭐ Champions League","Bayern Munich","Arsenal",2.10,3.50,2.60],
+["⭐ Champions League","PSG","Liverpool",2.20,3.40,2.50],
+["⭐ Champions League","Barcelona","Inter Milan",1.95,3.50,2.90],
 ["🇺🇬 Uganda","Vipers SC","KCCA FC",2.10,3.00,2.40],
 ["🇺🇬 Uganda","SC Villa","Express FC",1.95,3.10,2.70],
 ["🇺🇬 Uganda","BUL FC","URA FC",2.20,2.90,2.30],
+["🇺🇬 Uganda","Kitara FC","Maroons FC",2.00,3.00,2.60],
+["🇺🇬 Uganda","Wakiso Giants","NEC FC",2.40,2.90,2.20],
+["🇺🇬 Uganda","Bright Stars","UPDF FC",2.15,2.95,2.45],
 ["🇰🇪 Kenya","Gor Mahia","AFC Leopards",1.85,3.20,2.90],
+["🇰🇪 Kenya","Tusker FC","Bandari FC",2.05,3.00,2.55],
 ["🇹🇿 Tanzania","Simba SC","Young Africans",2.30,3.00,2.10],
+["🇹🇿 Tanzania","Azam FC","Singida United",1.90,3.10,2.80],
 ["🏴󠁧󠁢󠁥󠁮󠁧󠁿 England","Manchester City","Arsenal",1.80,3.40,2.20],
 ["🏴󠁧󠁢󠁥󠁮󠁧󠁿 England","Liverpool","Chelsea",1.70,3.60,2.50],
 ["🏴󠁧󠁢󠁥󠁮󠁧󠁿 England","Manchester United","Newcastle",2.30,3.30,2.10],
+["🏴󠁧󠁢󠁥󠁮󠁧󠁿 England","Tottenham","Aston Villa",2.15,3.40,2.40],
 ["🇪🇸 Spain","Barcelona","Real Madrid",2.00,3.30,2.10],
+["🇪🇸 Spain","Atletico Madrid","Sevilla",1.85,3.30,3.00],
 ["🇮🇹 Italy","Inter Milan","Juventus",2.05,3.10,2.45],
+["🇮🇹 Italy","AC Milan","Napoli",2.25,3.20,2.35],
 ["🇩🇪 Germany","Bayern Munich","Dortmund",1.65,3.90,3.20],
-["🇫🇷 France","PSG","Marseille",1.55,4.00,3.80]
+["🇩🇪 Germany","Leverkusen","RB Leipzig",1.95,3.60,2.70],
+["🇫🇷 France","PSG","Marseille",1.55,4.00,3.80],
+["🇫🇷 France","Monaco","Lille",2.10,3.40,2.55]
 ];
 
 function saveBalance(){
